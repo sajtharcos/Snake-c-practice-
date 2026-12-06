@@ -1,5 +1,7 @@
 # Snake-"c++"-practice-
 
+[![Build](https://github.com/sajtharcos/Snake-c-practice-/actions/workflows/build.yml/badge.svg)](https://github.com/sajtharcos/Snake-c-practice-/actions/workflows/build.yml)
+
 A classic console-based Snake game written in C++ with a modular architecture, built as a learning project to practice core language features, memory management, and game loop design.
 
 ## Features
@@ -19,7 +21,14 @@ A classic console-based Snake game written in C++ with a modular architecture, b
 - `terminal.h` / `terminal.cpp` – Console rendering of the 20x20 grid, snake, fruit, and score.
 
 ## Build & Run (Windows)
-1. Build the project using CMake (or CLion).
-2. Run the executable from the project root directory:
-   ```powershell
-   .\cmake-build-debug\snake.exe
+The game uses Windows-only headers (`conio.h`, `windows.h`), so it builds on Windows only.
+
+**With CLion:** open the folder, then build and run the `snake` target.
+
+**From the command line** (requires CMake and Visual Studio or MinGW):
+```powershell
+cmake -S . -B build
+cmake --build build --config Release
+.\build\Release\snake.exe
+```
+(With MinGW the executable is at `.\build\snake.exe`.)
