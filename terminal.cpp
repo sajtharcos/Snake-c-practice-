@@ -13,7 +13,7 @@ void drawBoard() {
             } else if (x == fruitX && y == fruitY) {
                 std::cout << "F";
             } else {bool isTail = false;
-                for (int i = 0; i < tail.size(); i++) {
+                for (size_t i = 0; i < tail.size(); i++) {
                     if (tail[i].x == x && tail[i].y == y) {
                         isTail = true;
                         std::cout<< "o";

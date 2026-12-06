@@ -35,7 +35,7 @@ void spawnFruit() {
         fruitY = rand() % (BOARD_HEIGHT - 2) + 1;
 
         onSnake = (fruitX == headX && fruitY == headY);
-        for (int i = 0; i < tail.size(); i++) {
+        for (size_t i = 0; i < tail.size(); i++) {
             if (tail[i].x == fruitX && tail[i].y == fruitY) {
                 onSnake = true;
                 break;
@@ -90,6 +90,8 @@ void updateGame() {
         case(Direction::RIGHT):
             headX += 1;
             break;
+        case(Direction::STOP):
+            break;
     }
     if (!tail.empty()) {
         for (int i = tail.size() - 1; i > 0; i--) {
@@ -108,7 +110,7 @@ void updateGame() {
         spawnFruit();
     }
 
-    for (int i = 0; i < tail.size(); i++) {
+    for (size_t i = 0; i < tail.size(); i++) {
         if (tail[i].x == headX && tail[i].y == headY) {
             isGameOver = true;
         }
